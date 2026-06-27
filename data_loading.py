@@ -20,7 +20,7 @@ def get_data(args, data_config):
 
     df_edges['Timestamp'] = df_edges['Timestamp'] - df_edges['Timestamp'].min()
 
-    max_n_id = df_edges.loc[:, ['from_id', 'to_id']].to_numpy().max() + 1
+    max_n_id = int(df_edges.loc[:, ['from_id', 'to_id']].to_numpy().max()) + 1
     df_nodes = pd.DataFrame({'NodeID': np.arange(max_n_id), 'Feature': np.ones(max_n_id)})
     timestamps = torch.Tensor(df_edges['Timestamp'].to_numpy())
     y = torch.LongTensor(df_edges['Is Laundering'].to_numpy())
@@ -48,7 +48,8 @@ def get_data(args, data_config):
     for day in range(n_days):
         l = day * 24 * 3600
         r = (day + 1) * 24 * 3600
-        day_inds = torch.where((timestamps >= l) & (timestamps < r))[0]
+        day_inds = torch.where((timestamps >= l) & (timestamps < r))[0] # Indices of each row that fulfill
+
         daily_irs.append(y[day_inds].float().mean())
         weighted_daily_irs.append(y[day_inds].float().mean() * day_inds.shape[0] / n_samples)
         daily_inds.append(day_inds)
@@ -58,6 +59,7 @@ def get_data(args, data_config):
     daily_totals = np.array(daily_trans)
     d_ts = daily_totals
     I = list(range(len(d_ts)))
+   
     split_scores = dict()
     for i,j in itertools.combinations(I, 2):
         if j >= i:
@@ -68,7 +70,7 @@ def get_data(args, data_config):
             score = max(split_error) #- (split_totals_sum/total) + 1
             split_scores[(i,j)] = score
         else:
-            continue
+            continue    
 
     i,j = min(split_scores, key=split_scores.get)
     #split contains a list for each split (train, validation and test) and each list contains the days that are part of the respective split

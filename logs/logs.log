@@ -1,0 +1,154 @@
+2026-06-21 14:17:51,262 [INFO ] Random seed set as 1
+2026-06-21 14:17:51,263 [INFO ] Retrieving data
+2026-06-21 14:18:13,009 [INFO ] Random seed set as 1
+2026-06-21 14:18:13,009 [INFO ] Retrieving data
+2026-06-21 14:18:46,783 [INFO ] Random seed set as 1
+2026-06-21 14:18:46,783 [INFO ] Retrieving data
+2026-06-21 14:19:03,664 [INFO ] Random seed set as 1
+2026-06-21 14:19:03,664 [INFO ] Retrieving data
+2026-06-21 14:20:37,931 [INFO ] Random seed set as 1
+2026-06-21 14:20:37,931 [INFO ] Retrieving data
+2026-06-21 14:20:37,974 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:22:14,399 [INFO ] Random seed set as 1
+2026-06-21 14:22:14,399 [INFO ] Retrieving data
+2026-06-21 14:22:14,401 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:22:14,405 [INFO ] Illicit ratio = 0 / 100 = 0.00%
+2026-06-21 14:22:14,405 [INFO ] Number of nodes (holdings doing transcations) = 2578
+2026-06-21 14:22:14,405 [INFO ] Number of transactions = 100
+2026-06-21 14:22:14,405 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-06-21 14:22:14,405 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-06-21 14:22:14,446 [INFO ] number of days and transactions in the data: 1 days, 100 transactions
+2026-06-21 14:25:44,808 [INFO ] Random seed set as 1
+2026-06-21 14:25:44,808 [INFO ] Retrieving data
+2026-06-21 14:25:44,811 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:25:44,814 [INFO ] Illicit ratio = 0 / 100 = 0.00%
+2026-06-21 14:25:44,814 [INFO ] Number of nodes (holdings doing transcations) = 2578
+2026-06-21 14:25:44,814 [INFO ] Number of transactions = 100
+2026-06-21 14:25:44,814 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-06-21 14:25:44,814 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-06-21 14:25:44,816 [INFO ] number of days and transactions in the data: 1 days, 100 transactions
+2026-06-21 14:26:50,131 [INFO ] Random seed set as 1
+2026-06-21 14:26:50,131 [INFO ] Retrieving data
+2026-06-21 14:26:50,134 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:26:50,137 [INFO ] Illicit ratio = 0 / 100 = 0.00%
+2026-06-21 14:26:50,137 [INFO ] Number of nodes (holdings doing transcations) = 2578
+2026-06-21 14:26:50,137 [INFO ] Number of transactions = 100
+2026-06-21 14:26:50,137 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-06-21 14:26:50,137 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-06-21 14:26:50,139 [INFO ] number of days and transactions in the data: 1 days, 100 transactions
+2026-06-21 14:29:33,886 [INFO ] Random seed set as 1
+2026-06-21 14:29:33,887 [INFO ] Retrieving data
+2026-06-21 14:29:36,263 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:30:05,198 [INFO ] Illicit ratio = 5177 / 5078345 = 0.10%
+2026-06-21 14:30:05,198 [INFO ] Number of nodes (holdings doing transcations) = 515088
+2026-06-21 14:30:05,198 [INFO ] Number of transactions = 5078345
+2026-06-21 14:30:05,198 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-06-21 14:30:05,198 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-06-21 14:30:05,320 [INFO ] number of days and transactions in the data: 18 days, 5078345 transactions
+2026-06-21 14:30:05,473 [INFO ] Calculate split: [[0, 1, 2, 3, 4, 5], [6, 7], [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]]
+2026-06-21 14:30:05,482 [INFO ] Total train samples: 63.98% || IR: 0.08% || Train days: [0, 1, 2, 3, 4]
+2026-06-21 14:30:05,484 [INFO ] Total val samples: 19.01% || IR: 0.11% || Val days: [6, 7]
+2026-06-21 14:30:05,486 [INFO ] Total test samples: 17.01% || IR: 0.19% || Test days: [8, 9, 10, 11, 12]
+2026-06-21 14:30:05,814 [INFO ] train data object: GraphData(x=[515088, 1], edge_index=[2, 3248921], edge_attr=[3248921, 4], y=[3248921], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[3248921])
+2026-06-21 14:30:05,814 [INFO ] validation data object: GraphData(x=[515088, 1], edge_index=[2, 4214445], edge_attr=[4214445, 4], y=[4214445], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[4214445])
+2026-06-21 14:30:05,815 [INFO ] test data object: GraphData(x=[515088, 1], edge_index=[2, 5078345], edge_attr=[5078345, 4], y=[5078345], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[5078345])
+2026-06-21 14:30:05,816 [INFO ] Retrieved data in 31.93s
+2026-06-21 14:30:05,816 [INFO ] Running Training
+2026-06-21 14:30:56,867 [INFO ] Random seed set as 1
+2026-06-21 14:30:56,867 [INFO ] Retrieving data
+2026-06-21 14:30:59,193 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:31:27,775 [INFO ] Illicit ratio = 5177 / 5078345 = 0.10%
+2026-06-21 14:31:27,775 [INFO ] Number of nodes (holdings doing transcations) = 515088
+2026-06-21 14:31:27,775 [INFO ] Number of transactions = 5078345
+2026-06-21 14:31:27,776 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-06-21 14:31:27,776 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-06-21 14:31:27,867 [INFO ] number of days and transactions in the data: 18 days, 5078345 transactions
+2026-06-21 14:31:28,025 [INFO ] Calculate split: [[0, 1, 2, 3, 4, 5], [6, 7], [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]]
+2026-06-21 14:31:28,036 [INFO ] Total train samples: 63.98% || IR: 0.08% || Train days: [0, 1, 2, 3, 4]
+2026-06-21 14:31:28,039 [INFO ] Total val samples: 19.01% || IR: 0.11% || Val days: [6, 7]
+2026-06-21 14:31:28,042 [INFO ] Total test samples: 17.01% || IR: 0.19% || Test days: [8, 9, 10, 11, 12]
+2026-06-21 14:31:28,334 [INFO ] train data object: GraphData(x=[515088, 1], edge_index=[2, 3248921], edge_attr=[3248921, 4], y=[3248921], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[3248921])
+2026-06-21 14:31:28,335 [INFO ] validation data object: GraphData(x=[515088, 1], edge_index=[2, 4214445], edge_attr=[4214445, 4], y=[4214445], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[4214445])
+2026-06-21 14:31:28,335 [INFO ] test data object: GraphData(x=[515088, 1], edge_index=[2, 5078345], edge_attr=[5078345, 4], y=[5078345], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[5078345])
+2026-06-21 14:31:28,337 [INFO ] Retrieved data in 31.47s
+2026-06-21 14:31:28,338 [INFO ] Running Training
+2026-06-21 14:32:58,697 [INFO ] Random seed set as 1
+2026-06-21 14:32:58,697 [INFO ] Retrieving data
+2026-06-21 14:33:00,997 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:33:29,386 [INFO ] Illicit ratio = 5177 / 5078345 = 0.10%
+2026-06-21 14:33:29,386 [INFO ] Number of nodes (holdings doing transcations) = 515088
+2026-06-21 14:33:29,386 [INFO ] Number of transactions = 5078345
+2026-06-21 14:33:29,386 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-06-21 14:33:29,386 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-06-21 14:33:29,469 [INFO ] number of days and transactions in the data: 18 days, 5078345 transactions
+2026-06-21 14:33:29,628 [INFO ] Calculate split: [[0, 1, 2, 3, 4, 5], [6, 7], [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]]
+2026-06-21 14:33:29,637 [INFO ] Total train samples: 63.98% || IR: 0.08% || Train days: [0, 1, 2, 3, 4]
+2026-06-21 14:33:29,641 [INFO ] Total val samples: 19.01% || IR: 0.11% || Val days: [6, 7]
+2026-06-21 14:33:29,644 [INFO ] Total test samples: 17.01% || IR: 0.19% || Test days: [8, 9, 10, 11, 12]
+2026-06-21 14:33:29,952 [INFO ] train data object: GraphData(x=[515088, 1], edge_index=[2, 3248921], edge_attr=[3248921, 4], y=[3248921], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[3248921])
+2026-06-21 14:33:29,953 [INFO ] validation data object: GraphData(x=[515088, 1], edge_index=[2, 4214445], edge_attr=[4214445, 4], y=[4214445], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[4214445])
+2026-06-21 14:33:29,953 [INFO ] test data object: GraphData(x=[515088, 1], edge_index=[2, 5078345], edge_attr=[5078345, 4], y=[5078345], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[5078345])
+2026-06-21 14:33:29,955 [INFO ] Retrieved data in 31.26s
+2026-06-21 14:33:29,955 [INFO ] Running Training
+2026-06-21 14:36:23,629 [INFO ] Random seed set as 1
+2026-06-21 14:36:23,629 [INFO ] Retrieving data
+2026-06-21 14:36:25,922 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:36:54,763 [INFO ] Illicit ratio = 5177 / 5078345 = 0.10%
+2026-06-21 14:36:54,763 [INFO ] Number of nodes (holdings doing transcations) = 515088
+2026-06-21 14:36:54,763 [INFO ] Number of transactions = 5078345
+2026-06-21 14:36:54,763 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-06-21 14:36:54,763 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-06-21 14:36:54,852 [INFO ] number of days and transactions in the data: 18 days, 5078345 transactions
+2026-06-21 14:36:55,012 [INFO ] Calculate split: [[0, 1, 2, 3, 4, 5], [6, 7], [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]]
+2026-06-21 14:36:55,023 [INFO ] Total train samples: 63.98% || IR: 0.08% || Train days: [0, 1, 2, 3, 4]
+2026-06-21 14:36:55,027 [INFO ] Total val samples: 19.01% || IR: 0.11% || Val days: [6, 7]
+2026-06-21 14:36:55,029 [INFO ] Total test samples: 17.01% || IR: 0.19% || Test days: [8, 9, 10, 11, 12]
+2026-06-21 14:36:55,326 [INFO ] train data object: GraphData(x=[515088, 1], edge_index=[2, 3248921], edge_attr=[3248921, 4], y=[3248921], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[3248921])
+2026-06-21 14:36:55,326 [INFO ] validation data object: GraphData(x=[515088, 1], edge_index=[2, 4214445], edge_attr=[4214445, 4], y=[4214445], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[4214445])
+2026-06-21 14:36:55,327 [INFO ] test data object: GraphData(x=[515088, 1], edge_index=[2, 5078345], edge_attr=[5078345, 4], y=[5078345], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[5078345])
+2026-06-21 14:36:55,328 [INFO ] Retrieved data in 31.70s
+2026-06-21 14:36:55,329 [INFO ] Running Training
+2026-06-21 14:37:41,673 [INFO ] Random seed set as 1
+2026-06-21 14:37:41,673 [INFO ] Retrieving data
+2026-06-21 14:37:43,904 [INFO ] Available Edge Features: ['EdgeID', 'from_id', 'to_id', 'Timestamp', 'Amount Sent', 'Sent Currency', 'Amount Received', 'Received Currency', 'Payment Format', 'Is Laundering']
+2026-06-21 14:38:12,508 [INFO ] Illicit ratio = 5177 / 5078345 = 0.10%
+2026-06-21 14:38:12,508 [INFO ] Number of nodes (holdings doing transcations) = 515088
+2026-06-21 14:38:12,509 [INFO ] Number of transactions = 5078345
+2026-06-21 14:38:12,509 [INFO ] Edge features being used: ['Timestamp', 'Amount Received', 'Received Currency', 'Payment Format']
+2026-06-21 14:38:12,509 [INFO ] Node features being used: ['Feature'] ("Feature" is a placeholder feature of all 1s)
+2026-06-21 14:38:12,594 [INFO ] number of days and transactions in the data: 18 days, 5078345 transactions
+2026-06-21 14:38:12,737 [INFO ] Calculate split: [[0, 1, 2, 3, 4, 5], [6, 7], [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]]
+2026-06-21 14:38:12,746 [INFO ] Total train samples: 63.98% || IR: 0.08% || Train days: [0, 1, 2, 3, 4]
+2026-06-21 14:38:12,748 [INFO ] Total val samples: 19.01% || IR: 0.11% || Val days: [6, 7]
+2026-06-21 14:38:12,750 [INFO ] Total test samples: 17.01% || IR: 0.19% || Test days: [8, 9, 10, 11, 12]
+2026-06-21 14:38:13,032 [INFO ] train data object: GraphData(x=[515088, 1], edge_index=[2, 3248921], edge_attr=[3248921, 4], y=[3248921], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[3248921])
+2026-06-21 14:38:13,032 [INFO ] validation data object: GraphData(x=[515088, 1], edge_index=[2, 4214445], edge_attr=[4214445, 4], y=[4214445], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[4214445])
+2026-06-21 14:38:13,032 [INFO ] test data object: GraphData(x=[515088, 1], edge_index=[2, 5078345], edge_attr=[5078345, 4], y=[5078345], readout='edge', loss_fn='ce', num_nodes=515088, timestamps=[5078345])
+2026-06-21 14:38:13,034 [INFO ] Retrieved data in 31.36s
+2026-06-21 14:38:13,034 [INFO ] Running Training
+2026-06-21 14:38:15,911 [INFO ] +---------------------------------+--------------------------------------+----------------+----------+
+| Layer                           | Input Shape                          | Output Shape   | #Param   |
+|---------------------------------+--------------------------------------+----------------+----------|
+| LASGNN                          | [50614, 2], [2, 341148], [341148, 4] | [341148, 2]    | 45,153   |
+| ├─(node_emb)Linear              | [50614, 2]                           | [50614, 64]    | 192      |
+| ├─(edge_emb)Linear              | [341148, 4]                          | [341148, 64]   | 320      |
+| ├─(first_conv)SignedAddConv     | [50614, 64], [2, 341148]             | [50614, 64]    | 64       |
+| │    └─(dir_linear)Linear       | [682296, 1]                          | [682296, 64]   | 64       |
+| ├─(first_bn)BatchNorm           | [50614, 64]                          | [50614, 64]    | 128      |
+| │    └─(module)BatchNorm1d      | [50614, 64]                          | [50614, 64]    | 128      |
+| ├─(lstm_convs)ModuleList        | --                                   | --             | 33,344   |
+| │    └─(0)SignedLSTMConv        | [50614, 64], [2, 341148], [341148]   | [50614, 64]    | 33,344   |
+| │    │    └─(dir_linear)Linear  | [682296, 1]                          | [682296, 64]   | 64       |
+| │    │    └─(lstm)LSTM          |                                      |                | 33,280   |
+| ├─(lstm_bns)ModuleList          | --                                   | --             | 128      |
+| │    └─(0)BatchNorm             | [50614, 64]                          | [50614, 64]    | 128      |
+| │    │    └─(module)BatchNorm1d | [50614, 64]                          | [50614, 64]    | 128      |
+| ├─(mlp)Sequential               | [341148, 192]                        | [341148, 2]    | 10,977   |
+| │    └─(0)Linear                | [341148, 192]                        | [341148, 50]   | 9,650    |
+| │    └─(1)ReLU                  | [341148, 50]                         | [341148, 50]   | --       |
+| │    └─(2)Dropout               | [341148, 50]                         | [341148, 50]   | --       |
+| │    └─(3)Linear                | [341148, 50]                         | [341148, 25]   | 1,275    |
+| │    └─(4)ReLU                  | [341148, 25]                         | [341148, 25]   | --       |
+| │    └─(5)Dropout               | [341148, 25]                         | [341148, 25]   | --       |
+| │    └─(6)Linear                | [341148, 25]                         | [341148, 2]    | 52       |
++---------------------------------+--------------------------------------+----------------+----------+

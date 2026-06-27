@@ -13,7 +13,7 @@ class AddEgoIds(BaseTransform):
     def __init__(self):
         pass
 
-    def __call__(self, data: Union[Data, HeteroData]):
+    def forward(self, data: Union[Data, HeteroData]):
         x = data.x if not isinstance(data, HeteroData) else data['node'].x
         device = x.device
         ids = torch.zeros((x.shape[0], 1), device=device)
@@ -27,7 +27,7 @@ class AddEgoIds(BaseTransform):
         else: 
             data['node'].x = torch.cat([x, ids], dim=1)
         
-        return data
+        return data 
 
 def extract_param(parameter_name: str, args) -> float:
     """
@@ -196,7 +196,7 @@ def save_model(model, optimizer, epoch, args, data_config):
                 'model_state_dict': model.state_dict(),
                 'optimizer_state_dict': optimizer.state_dict()
                 }, f'{data_config["paths"]["model_to_save"]}/checkpoint_{args.unique_name}{"" if not args.finetune else "_finetuned"}.tar')
-    
+
 def load_model(model, device, args, config, data_config):
     checkpoint = torch.load(f'{data_config["paths"]["model_to_load"]}/checkpoint_{args.unique_name}.tar')
     model.load_state_dict(checkpoint['model_state_dict'])
@@ -205,3 +205,42 @@ def load_model(model, device, args, config, data_config):
     optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
 
     return model, optimizer
+
+# ---------- epoch-level checkpoint helpers ----------
+
+import os
+
+CKPT_DIR = './checkpoints'
+
+def _ckpt_path(args):
+    """Returns the single rolling checkpoint path for this run."""
+    os.makedirs(CKPT_DIR, exist_ok=True)
+    return os.path.join(CKPT_DIR, f'resume_{args.model}_{args.data}.tar')
+
+def save_epoch_checkpoint(model, optimizer, epoch, best_val_f1, args):
+    """Saves a rolling checkpoint after every epoch (overwrites previous)."""
+    path = _ckpt_path(args)
+    torch.save({
+        'epoch': epoch,           # last completed epoch (0-based)
+        'best_val_f1': best_val_f1,
+        'model_state_dict': model.state_dict(),
+        'optimizer_state_dict': optimizer.state_dict(),
+    }, path)
+    logging.info(f'Checkpoint saved → {path}  (epoch {epoch})')
+
+def load_resume_checkpoint(model, optimizer, args, device):
+    """
+    Loads the rolling checkpoint so training can resume.
+    Returns (start_epoch, best_val_f1).
+    Raises FileNotFoundError if no checkpoint exists.
+    """
+    path = _ckpt_path(args)
+    if not os.path.exists(path):
+        raise FileNotFoundError(f'No resume checkpoint found at {path}')
+    checkpoint = torch.load(path, map_location=device)
+    model.load_state_dict(checkpoint['model_state_dict'])
+    optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+    start_epoch  = checkpoint['epoch'] + 1        # resume from NEXT epoch
+    best_val_f1  = checkpoint.get('best_val_f1', 0.0)
+    logging.info(f'Resuming from {path}  (next epoch = {start_epoch}, best_val_f1 = {best_val_f1:.4f})')
+    return start_epoch, best_val_f1

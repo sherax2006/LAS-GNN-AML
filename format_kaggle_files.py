@@ -24,7 +24,7 @@ account = dict()
 def get_dict_val(name, collection):
     if name in collection:
         val = collection[name]
-    else:
+    else:   
         val = len(collection)
         collection[name] = val
     return val

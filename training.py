@@ -1,8 +1,8 @@
 import torch
 import tqdm
 from sklearn.metrics import f1_score
-from train_util import AddEgoIds, extract_param, add_arange_ids, get_loaders, evaluate_homo, evaluate_hetero, save_model, load_model
-from models import GINe, PNA, GATe, RGCN
+from train_util import AddEgoIds, extract_param, add_arange_ids, get_loaders, evaluate_homo, evaluate_hetero, save_model, load_model, save_epoch_checkpoint, load_resume_checkpoint
+from models import GINe, PNA, GATe, RGCN, LASGNN
 from torch_geometric.data import Data, HeteroData
 from torch_geometric.nn import to_hetero, summary
 from torch_geometric.utils import degree
@@ -12,7 +12,10 @@ import logging
 def train_homo(tr_loader, val_loader, te_loader, tr_inds, val_inds, te_inds, model, optimizer, loss_fn, args, config, device, val_data, te_data, data_config):
     #training
     best_val_f1 = 0
-    for epoch in range(config.epochs):
+    start_epoch = 0
+    if args.resume:
+        start_epoch, best_val_f1 = load_resume_checkpoint(model, optimizer, args, device)
+    for epoch in range(start_epoch, config.epochs):
         total_loss = total_examples = 0
         preds = []
         ground_truths = []
@@ -56,20 +59,26 @@ def train_homo(tr_loader, val_loader, te_loader, tr_inds, val_inds, te_inds, mod
         logging.info(f'Validation F1: {val_f1:.4f}')
         logging.info(f'Test F1: {te_f1:.4f}')
 
-        if epoch == 0:
-            wandb.log({"best_test_f1": te_f1}, step=epoch)
-        elif val_f1 > best_val_f1:
-            best_val_f1 = val_f1
-            wandb.log({"best_test_f1": te_f1}, step=epoch)
-            if args.save_model:
-                save_model(model, optimizer, epoch, args, data_config)
-    
+        if epoch == 0 or val_f1 > best_val_f1:
+            if val_f1 > best_val_f1 or epoch == 0:
+                wandb.log({"best_test_f1": te_f1}, step=epoch)
+            if val_f1 > best_val_f1:
+                best_val_f1 = val_f1
+                if args.save_model:
+                    save_model(model, optimizer, epoch, args, data_config)
+
+        # Save rolling checkpoint after every epoch so training can be resumed
+        save_epoch_checkpoint(model, optimizer, epoch, best_val_f1, args)
+
     return model
 
 def train_hetero(tr_loader, val_loader, te_loader, tr_inds, val_inds, te_inds, model, optimizer, loss_fn, args, config, device, val_data, te_data, data_config):
     #training
     best_val_f1 = 0
-    for epoch in range(config.epochs):
+    start_epoch = 0
+    if args.resume:
+        start_epoch, best_val_f1 = load_resume_checkpoint(model, optimizer, args, device)
+    for epoch in range(start_epoch, config.epochs):
         total_loss = total_examples = 0
         preds = []
         ground_truths = []
@@ -115,14 +124,17 @@ def train_hetero(tr_loader, val_loader, te_loader, tr_inds, val_inds, te_inds, m
         logging.info(f'Validation F1: {val_f1:.4f}')
         logging.info(f'Test F1: {te_f1:.4f}')
 
-        if epoch == 0:
-            wandb.log({"best_test_f1": te_f1}, step=epoch)
-        elif val_f1 > best_val_f1:
-            best_val_f1 = val_f1
-            wandb.log({"best_test_f1": te_f1}, step=epoch)
-            if args.save_model:
-                save_model(model, optimizer, epoch, args, data_config)
-        
+        if epoch == 0 or val_f1 > best_val_f1:
+            if val_f1 > best_val_f1 or epoch == 0:
+                wandb.log({"best_test_f1": te_f1}, step=epoch)
+            if val_f1 > best_val_f1:
+                best_val_f1 = val_f1
+                if args.save_model:
+                    save_model(model, optimizer, epoch, args, data_config)
+
+        # Save rolling checkpoint after every epoch so training can be resumed
+        save_epoch_checkpoint(model, optimizer, epoch, best_val_f1, args)
+
     return model
 
 def get_model(sample_batch, config, args):
@@ -160,12 +172,22 @@ def get_model(sample_batch, config, args):
             n_classes=2, n_hidden=round(config.n_hidden),
             edge_update=args.emlps, dropout=config.dropout, final_dropout=config.final_dropout, n_bases=None #(maybe)
         )
-    
+    elif args.model == "lasgnn":
+        model = LASGNN(
+            num_features=n_feats, num_gnn_layers=round(config.n_gnn_layers), n_classes=2,
+            n_hidden=round(config.n_hidden), edge_dim=e_dim,
+            dropout=config.dropout, final_dropout=config.final_dropout,
+        )
+
     return model
 
 def train_gnn(tr_data, val_data, te_data, tr_inds, val_inds, te_inds, args, data_config):
     #set device
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
+    if torch.cuda.is_available():
+        logging.info(f"Running on GPU: {torch.cuda.get_device_name(0)} (cuda:0)")
+    else:
+        logging.info("Running on CPU (no GPU detected)")
 
     #define a model config dictionary and wandb logging at the same time
     wandb.init(
